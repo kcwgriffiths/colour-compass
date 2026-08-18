@@ -1,4 +1,4 @@
-fa93568cf42f4eb69c2a7362564b9bc{
+{
   "name": "colour-ray-calculator",
   "compatibility_date": "2026-08-18",
   "main": "./worker/index.js",
