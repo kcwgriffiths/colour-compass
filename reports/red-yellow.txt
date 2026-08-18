@@ -1,0 +1,18 @@
+[PLACEHOLDER REPORT — RED-YELLOW]
+
+This is a placeholder for the red-yellow combination report (sent when
+those two colours are tied for highest). Replace this files content
+with the final written report text before going live.
+
+Subject line suggestion: Your Colour Ray Result — RED-YELLOW
+
+Body:
+Dear {{name}},
+
+Thank you for completing the Colour Ray Calculator. Based on your date
+of birth, your result is a combination: RED-YELLOW.
+
+[Full report content to be written and placed here.]
+
+Warmly,
+The Colour Ray Calculator team

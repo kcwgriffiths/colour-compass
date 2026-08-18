@@ -1,0 +1,17 @@
+[PLACEHOLDER REPORT — RED]
+
+This is a placeholder for the red report. Replace this files
+content with the final written report text before going live.
+
+Subject line suggestion: Your Colour Ray Result — RED
+
+Body:
+Dear {{name}},
+
+Thank you for completing the Colour Ray Calculator. Based on your date
+of birth, your result is: RED.
+
+[Full report content to be written and placed here.]
+
+Warmly,
+The Colour Ray Calculator team

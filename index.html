@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Colour Ray Calculator</title>
+  <meta name="description" content="Find your colour ray from your date of birth and receive your free report by email." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="rays" aria-hidden="true">
+      <div class="ray ray--red"></div>
+      <div class="ray ray--yellow"></div>
+      <div class="ray ray--blue"></div>
+    </div>
+
+    <p class="eyebrow">Colour Ray Calculator</p>
+    <h1>Find the ray you came in on.</h1>
+    <p class="intro">
+      Enter your details below. We'll calculate your result from your date
+      of birth and email you your personal report — Red, Yellow, Blue, or a
+      combination of two.
+    </p>
+
+    <form id="ray-form" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+      </div>
+
+      <div class="field">
+        <label for="dob">Date of birth</label>
+        <input id="dob" name="dob" type="date" required />
+      </div>
+
+      <div class="field">
+        <label for="colour">Favourite colour</label>
+        <input id="colour" name="favouriteColour" type="text" placeholder="e.g. Teal" required />
+      </div>
+
+      <div class="field">
+        <label for="source">How did you hear about us?</label>
+        <select id="source" name="referralSource" required>
+          <option value="" disabled selected>Choose one</option>
+          <option value="search">Search engine</option>
+          <option value="social">Social media</option>
+          <option value="friend">Friend or family</option>
+          <option value="practitioner">A Colour Mirrors practitioner</option>
+          <option value="event">An event or workshop</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <button type="submit" id="submit-btn">Get my colour ray</button>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <footer>
+      Your details are used only to calculate and email your result.
+      They are not shared with third parties.
+      Read the <a href="privacy.html">privacy note</a>.
+    </footer>
+  </main>
+
+  <script src="js/form.js"></script>
+</body>
+</html>
