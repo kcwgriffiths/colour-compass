@@ -6,8 +6,8 @@
  * project history). If this ever fails after an edit to
  * calculator.js or bottle-data.js, do not deploy until it passes.
  */
-import { calculateColourRay, decideReport } from '../js/calculator.js';
-import { generateReportPdf } from '../js/pdf.js';
+import { calculateColourRay, decideReport } from '../lib/calculator.js';
+import { generateReportPdf } from '../lib/pdf.js';
 import { REPORTS } from '../data/reports.js';
 
 const cases = [

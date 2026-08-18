@@ -1,18 +1,21 @@
 /**
- * POST /api/submit
+ * Worker entry point.
  *
- * Cloudflare Pages Function. Runs automatically when this repo is
- * connected to Cloudflare Pages — no separate server to manage.
+ * Cloudflare Workers (with static assets) replaces what used to be a
+ * split "Pages site + Pages Function" — this single file now does
+ * both jobs: serve the static site from public/, and handle the
+ * /api/submit endpoint.
  *
- * Needs, set in the Cloudflare Pages dashboard (see README):
- *   - Environment variable: RESEND_API_KEY
- *   - Environment variable: FROM_EMAIL   (e.g. reports@yourdomain.com)
- *   - KV namespace binding: RAY_SUBMISSIONS
+ * Needs, set via `wrangler secret put` or the Cloudflare dashboard
+ * (see README):
+ *   - Secret: RESEND_API_KEY
+ *   - Variable: FROM_EMAIL   (e.g. reports@yourdomain.com)
+ *   - KV binding: RAY_SUBMISSIONS (configured in wrangler.jsonc)
  */
 
-import { calculateColourRay, REPORT_KEYS } from '../../js/calculator.js';
-import { REPORTS } from '../../data/reports.js';
-import { generateReportPdf } from '../../js/pdf.js';
+import { calculateColourRay, REPORT_KEYS } from '../lib/calculator.js';
+import { REPORTS } from '../data/reports.js';
+import { generateReportPdf } from '../lib/pdf.js';
 
 const REFERRAL_OPTIONS = new Set([
   'search',
@@ -40,7 +43,19 @@ function jsonResponse(body, status = 200) {
   });
 }
 
-export async function onRequestPost({ request, env }) {
+/** Convert a Uint8Array to a base64 string, chunked to avoid call-stack
+ * limits on large inputs (Resend expects attachment content as base64). */
+function uint8ArrayToBase64(bytes) {
+  const CHUNK_SIZE = 8192;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += CHUNK_SIZE) {
+    const chunk = bytes.subarray(i, i + CHUNK_SIZE);
+    binary += String.fromCharCode(...chunk);
+  }
+  return btoa(binary);
+}
+
+async function handleSubmit(request, env) {
   let payload;
   try {
     payload = await request.json();
@@ -156,14 +171,16 @@ export async function onRequestPost({ request, env }) {
   return jsonResponse({ success: true, reportKey });
 }
 
-/** Convert a Uint8Array to a base64 string, chunked to avoid call-stack
- * limits on large inputs (Resend expects attachment content as base64). */
-function uint8ArrayToBase64(bytes) {
-  const CHUNK_SIZE = 8192;
-  let binary = '';
-  for (let i = 0; i < bytes.length; i += CHUNK_SIZE) {
-    const chunk = bytes.subarray(i, i + CHUNK_SIZE);
-    binary += String.fromCharCode(...chunk);
-  }
-  return btoa(binary);
-}
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === '/api/submit' && request.method === 'POST') {
+      return handleSubmit(request, env);
+    }
+
+    // Everything else (index.html, css, js, privacy.html) is served
+    // straight from the public/ folder via the ASSETS binding.
+    return env.ASSETS.fetch(request);
+  },
+};
